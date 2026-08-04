@@ -1,0 +1,13 @@
+{
+  "name": "marketing-assessment-platform",
+  "version": "1.0.0",
+  "description": "MBA graduate marketing-role recruitment assessment platform with randomized gamified vs traditional A/B assignment",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

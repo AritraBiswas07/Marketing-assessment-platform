@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "version": 1
+  },
+  "seq": {
+    "users": 3,
+    "attempts": 4,
+    "responses": 17,
+    "surveys": 1
+  },
+  "users": [
+    {
+      "id": 1,
+      "email": "aritrabiswas732002@gmail.com",
+      "full_name": "Aritra Biswas",
+      "password_hash": "6643fd0b938f500340bf0ee4d03bfc3a4b5a0960f317590d2c088f38edb12e088bf8ed513c569a85ec1e989376c30312d2f16c2cd0efd796baff3a15b32688cf",
+      "password_salt": "a68ca799bd4a880e2d6f2057ce323e91",
+      "assigned_group": "traditional",
+      "created_at": "2026-07-30T10:17:24.448Z"
+    },
+    {
+      "id": 2,
+      "email": "biswasaritra696@gmail.com",
+      "full_name": "Aritra Biswas",
+      "password_hash": "1cfdb3c490b860bddf393f9baf27e8e422beef69ca7b640d0699c99c9eaf673f673e616e6f68f6db8da368e8c5e13c2070fd8f2d606939cca0d03492089c12b2",
+      "password_salt": "97df31fa98b48b2a8f24f211a17012b4",
+      "assigned_group": "gamified",
+      "created_at": "2026-07-30T10:18:07.621Z"
+    },
+    {
+      "id": 3,
+      "email": "jehova3298@barumart.com",
+      "full_name": "Nitr0",
+      "password_hash": "c422991e9df329d56e977c7e13454f288126d993720ed4de21e3f5cf10a1b94489ecdbb29c6c5d607cb2e903a90a443be9560e683b1f4ef098b64c1bceba6b3a",
+      "password_salt": "10cee0f7c4073cb50e3478b48cc82924",
+      "assigned_group": "gamified",
+      "created_at": "2026-07-30T10:20:56.822Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "assessment_type": "traditional",
+      "status": "in_progress",
+      "started_at": "2026-07-30T10:17:24.496Z",
+      "completed_at": null,
+      "duration_seconds": null,
+      "total_score": 0,
+      "max_score": 0,
+      "round_scores": null
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "assessment_type": "gamified",
+      "status": "completed",
+      "started_at": "2026-07-30T10:18:07.643Z",
+      "completed_at": "2026-07-30T10:18:27.845Z",
+      "duration_seconds": 17,
+      "total_score": 300,
+      "max_score": 1700,
+      "round_scores": {
+        "managerial": {
+          "score": 100,
+          "max": 500
+        },
+        "marketing": {
+          "score": 0,
+          "max": 600
+        },
+        "aptitude": {
+          "score": 200,
+          "max": 600
+        }
+      }
+    },
+    {
+      "id": 3,
+      "user_id": 2,
+      "assessment_type": "gamified",
+      "status": "in_progress",
+      "started_at": "2026-07-30T10:18:46.469Z",
+      "completed_at": null,
+      "duration_seconds": null,
+      "total_score": 0,
+      "max_score": 0,
+      "round_scores": null
+    },
+    {
+      "id": 4,
+      "user_id": 3,
+      "assessment_type": "gamified",
+      "status": "in_progress",
+      "started_at": "2026-07-30T10:20:56.867Z",
+      "completed_at": null,
+      "duration_seconds": null,
+      "total_score": 0,
+      "max_score": 0,
+      "round_scores": null
+    }
+  ],
+  "responses": [
+    {
+      "id": 1,
+      "attempt_id": 2,
+      "round_key": "managerial",
+      "question_id": "mg1",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 2,
+      "attempt_id": 2,
+      "round_key": "managerial",
+      "question_id": "mg2",
+      "answer_index": 1,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 3,
+      "attempt_id": 2,
+      "round_key": "managerial",
+      "question_id": "mg3",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 4,
+      "attempt_id": 2,
+      "round_key": "managerial",
+      "question_id": "mg4",
+      "answer_index": 0,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 5,
+      "attempt_id": 2,
+      "round_key": "managerial",
+      "question_id": "mg5",
+      "answer_index": 1,
+      "is_correct": 1,
+      "points_earned": 100,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 6,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk1",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 7,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk2",
+      "answer_index": 1,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 8,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk3",
+      "answer_index": 0,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 9,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk4",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 10,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk5",
+      "answer_index": 0,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 11,
+      "attempt_id": 2,
+      "round_key": "marketing",
+      "question_id": "mk6",
+      "answer_index": 3,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 12,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap1",
+      "answer_index": 1,
+      "is_correct": 1,
+      "points_earned": 100,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 13,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap2",
+      "answer_index": 0,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 14,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap3",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 15,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap4",
+      "answer_index": 1,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 16,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap5",
+      "answer_index": 2,
+      "is_correct": 0,
+      "points_earned": 0,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    },
+    {
+      "id": 17,
+      "attempt_id": 2,
+      "round_key": "aptitude",
+      "question_id": "ap6",
+      "answer_index": 1,
+      "is_correct": 1,
+      "points_earned": 100,
+      "answered_at": "2026-07-30T10:18:27.844Z"
+    }
+  ],
+  "surveys": [
+    {
+      "id": 1,
+      "attempt_id": 2,
+      "user_id": 2,
+      "engagement": 4,
+      "satisfaction": 4,
+      "employer_attractiveness": 4,
+      "would_recommend": 4,
+      "perceived_fairness": 4,
+      "comments": null,
+      "submitted_at": "2026-07-30T10:18:39.374Z"
+    }
+  ]
+}
