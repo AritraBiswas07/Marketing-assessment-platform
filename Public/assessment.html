@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assessment — Nimbus Marketing</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brandmark" style="margin-bottom:16px"><span class="dot"></span> Nimbus Marketing
+    <button id="logout" class="btn ghost small" style="margin-left:auto;padding:6px 12px">Sign out</button>
+  </div>
+
+  <div id="loading" class="card">Loading your assessment…</div>
+
+  <!-- Intro -->
+  <div id="intro" class="card hidden">
+    <span class="tag" id="intro-tag">Assessment</span>
+    <h1 id="intro-title" style="margin-top:12px">Your Marketing Assessment</h1>
+    <p class="muted" id="intro-desc"></p>
+    <div id="intro-rounds"></div>
+    <button id="start" class="btn" style="margin-top:18px">Begin</button>
+  </div>
+
+  <!-- Assessment body -->
+  <div id="assess" class="card hidden"></div>
+</div>
+
+<div id="pop" class="pop"></div>
+<script src="/assessment.js"></script>
+</body>
+</html>

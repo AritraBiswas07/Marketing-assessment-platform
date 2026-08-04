@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Talent Assessment</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="center">
+  <div class="card" style="width:420px;max-width:100%">
+    <div class="brandmark" style="margin-bottom:6px"><span class="dot"></span> Nimbus Marketing</div>
+    <span class="tag">Graduate Talent Assessment</span>
+    <h1 style="margin-top:14px">Welcome, candidate</h1>
+    <p class="muted small">Create an account or sign in to begin your marketing role assessment. You'll be guided through three short rounds.</p>
+
+    <div class="switcher">
+      <button id="tab-login" class="active" type="button">Sign in</button>
+      <button id="tab-register" type="button">Create account</button>
+    </div>
+
+    <form id="form">
+      <div id="name-field" class="hidden">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" autocomplete="name" placeholder="Alex Candidate">
+      </div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+      <div id="err" class="error hidden"></div>
+      <button id="submit" class="btn block" type="submit" style="margin-top:18px">Sign in</button>
+    </form>
+    <p class="muted small" style="margin-top:16px;text-align:center">
+      Your assessment format is assigned automatically to keep the process fair.
+    </p>
+  </div>
+</div>
+<script src="/auth.js"></script>
+</body>
+</html>
