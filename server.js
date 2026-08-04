@@ -90,6 +90,19 @@ function publicUser(u) {
 const isValidEmail = (e) => typeof e === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 const likert = (v) => Number.isInteger(v) && v >= 1 && v <= 5;
 
+// Admin download key (set ADMIN_KEY in the environment to enable exports).
+const ADMIN_KEY = process.env.ADMIN_KEY || '';
+function csvCell(v) {
+  if (v === null || v === undefined) return '';
+  const s = String(v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCsv(headers, rows) {
+  const lines = [headers.map(csvCell).join(',')];
+  for (const r of rows) lines.push(r.map(csvCell).join(','));
+  return '\uFEFF' + lines.join('\r\n'); // BOM so Excel reads UTF-8
+}
+
 /* ------------------------------- routes -------------------------------- */
 
 async function api(req, res, url) {
@@ -139,6 +152,49 @@ async function api(req, res, url) {
     return send(res, 200, { ok: true }, {
       'Set-Cookie': 'session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0',
     });
+  }
+
+  // --- ADMIN EXPORTS (key-protected; set ADMIN_KEY env var to enable) ---
+  // Usage: /api/admin/logins.csv?key=YOUR_KEY  (opens directly in Excel)
+  //        /api/admin/users.csv?key=YOUR_KEY
+  //        /api/admin/data.json?key=YOUR_KEY   (full backup for export_logins.py / query.js)
+  if (p.startsWith('/api/admin/') && req.method === 'GET') {
+    if (!ADMIN_KEY) return send(res, 403, { error: 'Exports disabled. Set ADMIN_KEY on the server to enable.' });
+    if (url.searchParams.get('key') !== ADMIN_KEY) return send(res, 401, { error: 'Invalid admin key.' });
+    const snap = db.snapshot();
+    const usersById = new Map(snap.users.map((u) => [u.id, u]));
+    const fmtIST = (iso) => {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return new Date(d.getTime() + (5 * 60 + 30) * 60000).toISOString().replace('T', ' ').slice(0, 19);
+    };
+
+    if (p === '/api/admin/logins.csv') {
+      const rows = (snap.logins || []).slice().sort((a, b) => (a.login_at || '').localeCompare(b.login_at || ''))
+        .map((r, i) => {
+          const u = usersById.get(r.user_id) || {};
+          return [i + 1, r.email || u.email || '', u.full_name || '', u.assigned_group || '', r.event || 'login', fmtIST(r.login_at), r.login_at || ''];
+        });
+      const csv = toCsv(['#', 'Email', 'Name', 'Group', 'Event', 'Login Time (IST)', 'Login Time (UTC)'], rows);
+      return send(res, 200, csv, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="logins.csv"' });
+    }
+
+    if (p === '/api/admin/users.csv') {
+      const byUser = {};
+      for (const r of (snap.logins || [])) (byUser[r.user_id] = byUser[r.user_id] || []).push(r);
+      const rows = snap.users.slice().sort((a, b) => a.id - b.id).map((u, i) => {
+        const ev = (byUser[u.id] || []).slice().sort((a, b) => (a.login_at || '').localeCompare(b.login_at || ''));
+        return [i + 1, u.email, u.full_name, u.assigned_group, fmtIST(u.created_at), ev.length ? fmtIST(ev[0].login_at) : '', ev.length ? fmtIST(ev[ev.length - 1].login_at) : '', ev.length];
+      });
+      const csv = toCsv(['#', 'Email', 'Name', 'Group', 'Registered (IST)', 'First Login (IST)', 'Last Login (IST)', 'Total Logins'], rows);
+      return send(res, 200, csv, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="users.csv"' });
+    }
+
+    if (p === '/api/admin/data.json') {
+      return send(res, 200, JSON.stringify(snap, null, 2), { 'Content-Disposition': 'attachment; filename="data.json"' });
+    }
+
+    return send(res, 404, { error: 'Unknown admin export.' });
   }
 
   // Everything below requires auth.
